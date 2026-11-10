@@ -43,12 +43,14 @@ const products = [
     { id: 36, code: "036", category: "Combinación de Rosas", tags: ["rosas", "arreglos"], name: "Turquesa Real", description: "Rosas blancas con solidago, gypsophila y snapdragons blancos en papel turquesa con filos dorados y moño dorado. Un ramo fresco y distinto que se roba todas las miradas desde el momento en que llega.", price: 88000, image: "assets/catalog/36.webp" },
     { id: 37, code: "037", category: "Combinación de Rosas", tags: ["rosas", "lirios", "arreglos", "cumpleaños"], name: "Dulce Encanto", description: "Rosas rosadas y un lirio blanco entre snapdragons, gypsophila y solidago, en papel blanco con puntos dorados y moño rosado. Romántico y luminoso, ideal para un cumpleaños, un aniversario o un te quiero cualquier día.", price: 113000, image: "assets/catalog/37.webp" },
     { id: 38, code: "038", category: "Gerberas", tags: ["arreglos", "cumpleaños"], name: "Alegría Fucsia", description: "Gerberas fucsia con una rosa rosada, snapdragons y gypsophila en caja redonda de terciopelo rosado. Un arreglo compacto y lleno de color que alegra el escritorio, la mesa de noche o la habitación de quien lo recibe.", price: 84000, image: "assets/catalog/38.webp" },
-    { id: 39, code: "039", category: "Orquídeas y Rosas", tags: ["orquideas", "rosas", "arreglos"], name: "Grado entre Orquídeas", description: "Orquídeas cymbidium rosadas decoradas con perlas, rosas rosadas y crema, astromelias y snapdragons blancos en papel negro con detalles dorados, coronado con un topper de grado que dice Felicidades y cinta Feliz Día. Un ramo imponente y lleno de elegancia para celebrar el logro más importante de su vida.", price: 600000, image: "assets/catalog/39.webp" }
+    { id: 39, code: "039", category: "Orquídeas y Rosas", tags: ["orquideas", "rosas", "arreglos"], name: "Grado entre Orquídeas", description: "Orquídeas cymbidium rosadas decoradas con perlas, rosas rosadas y crema, astromelias y snapdragons blancos en papel negro con detalles dorados, coronado con un topper de grado que dice Felicidades y cinta Feliz Día. Un ramo imponente y lleno de elegancia para celebrar el logro más importante de su vida.", price: 600000, image: "assets/catalog/39.webp" },
+    { id: 40, code: "040", category: "Rosas Rojas", tags: ["rosas", "arreglos"], name: "Pasión Dorada", description: "Ocho rosas rojas entre ramas de solidago amarillo, envueltas en papel rojo con filo dorado y rematadas con un gran moño dorado de raso. Vibrante y elegante, el punto justo entre un detalle sencillo y un gran ramo.", price: 139000, image: "assets/catalog/40.webp" }
 ];
 
 // --- VARIABLES GLOBALES ---
 let currentLandingFilter = 'priority';
-let LANDING_PRIORITY_TAG = '';
+// Cada landing define su categoría destacada con <script>LANDING_PRIORITY_TAG = '...'</script> antes de este archivo
+let LANDING_PRIORITY_TAG = (typeof window !== 'undefined' && window.LANDING_PRIORITY_TAG) || '';
 
 // --- FORMATEO DE PRECIO ---
 function formatCOP(price) {
@@ -66,8 +68,36 @@ function getCurrentPrice(p) {
     return isPromoLive(p) && p.promo.price ? p.promo.price : p.price;
 }
 
+// --- ORDEN POR FILAS: económico · medio · alto ---
+// Todo el catálogo se divide en tres partes iguales por precio (económicos, medios y altos).
+// Cada fila de la cuadrícula lleva uno de cada uno: 1.ª posición económico, 2.ª medio y 3.ª alto,
+// así el cliente ve desde el principio opciones de todos los precios y no solo las más baratas.
+function getPriceTierMap(all) {
+    const sorted = [...all].sort((a, b) => getCurrentPrice(a) - getCurrentPrice(b));
+    const map = {};
+    sorted.forEach((p, i) => { map[p.id] = Math.min(2, Math.floor((3 * i) / sorted.length)); });
+    return map;
+}
+function arrangeByPriceRows(list, all) {
+    const tiers = getPriceTierMap(all);
+    const groups = [[], [], []];
+    [...list].sort((a, b) => getCurrentPrice(a) - getCurrentPrice(b))
+        .forEach(p => groups[tiers[p.id] ?? 1].push(p));
+    // Si a un grupo se le acaban los productos, se completa la fila con el grupo más cercano
+    const fallback = [[1, 2], [2, 0], [1, 0]];
+    const out = [];
+    while (groups.some(g => g.length)) {
+        for (let slot = 0; slot < 3; slot++) {
+            const g = groups[slot].length ? groups[slot] : fallback[slot].map(i => groups[i]).find(x => x.length);
+            if (!g) break;
+            out.push(g.shift());
+        }
+    }
+    return out;
+}
+
 // --- ORDENAR PRODUCTOS: primero los de la categoría de la landing, luego el resto.
-// Dentro de cada grupo se ordena por precio ASCENDENTE (menor a mayor).
+// Dentro de cada grupo, cada fila lleva un producto económico, uno medio y uno alto.
 function getSortedProducts(priorityTag) {
     const priority = [];
     const rest = [];
@@ -78,9 +108,8 @@ function getSortedProducts(priorityTag) {
             rest.push(p);
         }
     });
-    priority.sort((a, b) => getCurrentPrice(a) - getCurrentPrice(b));
-    rest.sort((a, b) => getCurrentPrice(a) - getCurrentPrice(b));
-    return [...priority, ...rest];
+    // Primero los de la categoría de la landing y luego el resto, cada bloque ordenado por filas económico · medio · alto
+    return [...arrangeByPriceRows(priority, products), ...arrangeByPriceRows(rest, products)];
 }
 
 // --- FILTRAR PRODUCTOS ---
@@ -88,9 +117,9 @@ function getFilteredProducts(filter, priorityTag) {
     if (filter === 'priority' || filter === 'all') {
         return getSortedProducts(priorityTag);
     }
-    return products.filter(p =>
+    return arrangeByPriceRows(products.filter(p =>
         (p.tags && p.tags.includes(filter)) || p.category.toLowerCase().includes(filter)
-    ).sort((a, b) => getCurrentPrice(a) - getCurrentPrice(b));
+    ), products);
 }
 
 // --- CREAR TARJETA DE PRODUCTO ---

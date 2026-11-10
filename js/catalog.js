@@ -46,8 +46,8 @@ function renderProducts() {
         );
     }
 
-    // Ordenar por precio ascendente (menor a mayor)
-    filtered.sort((a, b) => getCurrentPrice(a) - getCurrentPrice(b));
+    // Ordenar por filas: económico · medio · alto (ver arrangeByPriceRows)
+    filtered = arrangeByPriceRows(filtered, products);
 
     if (filtered.length === 0) {
         emptyState.classList.add('active');
@@ -62,6 +62,34 @@ function renderProducts() {
         const card = createProductCard(product);
         grid.appendChild(card);
     });
+}
+
+// --- ORDEN POR FILAS: económico · medio · alto ---
+// Todo el catálogo se divide en tres partes iguales por precio (económicos, medios y altos).
+// Cada fila de la cuadrícula lleva uno de cada uno: 1.ª posición económico, 2.ª medio y 3.ª alto,
+// así el cliente ve desde el principio opciones de todos los precios y no solo las más baratas.
+function getPriceTierMap(all) {
+    const sorted = [...all].sort((a, b) => getCurrentPrice(a) - getCurrentPrice(b));
+    const map = {};
+    sorted.forEach((p, i) => { map[p.id] = Math.min(2, Math.floor((3 * i) / sorted.length)); });
+    return map;
+}
+function arrangeByPriceRows(list, all) {
+    const tiers = getPriceTierMap(all);
+    const groups = [[], [], []];
+    [...list].sort((a, b) => getCurrentPrice(a) - getCurrentPrice(b))
+        .forEach(p => groups[tiers[p.id] ?? 1].push(p));
+    // Si a un grupo se le acaban los productos, se completa la fila con el grupo más cercano
+    const fallback = [[1, 2], [2, 0], [1, 0]];
+    const out = [];
+    while (groups.some(g => g.length)) {
+        for (let slot = 0; slot < 3; slot++) {
+            const g = groups[slot].length ? groups[slot] : fallback[slot].map(i => groups[i]).find(x => x.length);
+            if (!g) break;
+            out.push(g.shift());
+        }
+    }
+    return out;
 }
 
 // ¿La promoción del producto sigue vigente?

@@ -42,37 +42,18 @@ const products = [
     { id: 36, code: "036", category: "Combinación de Rosas", name: "Turquesa Real", description: "Rosas blancas con solidago, gypsophila y snapdragons blancos en papel turquesa con filos dorados y moño dorado. Un ramo fresco y distinto que se roba todas las miradas desde el momento en que llega.", price: 88000, image: "assets/catalog/36.webp" },
     { id: 37, code: "037", category: "Combinación de Rosas", name: "Dulce Encanto", description: "Rosas rosadas y un lirio blanco entre snapdragons, gypsophila y solidago, en papel blanco con puntos dorados y moño rosado. Romántico y luminoso, ideal para un cumpleaños, un aniversario o un te quiero cualquier día.", price: 113000, image: "assets/catalog/37.webp" },
     { id: 38, code: "038", category: "Gerberas", name: "Alegría Fucsia", description: "Gerberas fucsia con una rosa rosada, snapdragons y gypsophila en caja redonda de terciopelo rosado. Un arreglo compacto y lleno de color que alegra el escritorio, la mesa de noche o la habitación de quien lo recibe.", price: 84000, image: "assets/catalog/38.webp" },
-    { id: 39, code: "039", category: "Orquídeas y Rosas", name: "Grado entre Orquídeas", description: "Orquídeas cymbidium rosadas decoradas con perlas, rosas rosadas y crema, astromelias y snapdragons blancos en papel negro con detalles dorados, coronado con un topper de grado que dice Felicidades y cinta Feliz Día. Un ramo imponente y lleno de elegancia para celebrar el logro más importante de su vida.", price: 600000, image: "assets/catalog/39.webp" }
+    { id: 39, code: "039", category: "Orquídeas y Rosas", name: "Grado entre Orquídeas", description: "Orquídeas cymbidium rosadas decoradas con perlas, rosas rosadas y crema, astromelias y snapdragons blancos en papel negro con detalles dorados, coronado con un topper de grado que dice Felicidades y cinta Feliz Día. Un ramo imponente y lleno de elegancia para celebrar el logro más importante de su vida.", price: 600000, image: "assets/catalog/39.webp" },
+    { id: 40, code: "040", category: "Rosas Rojas", name: "Pasión Dorada", description: "Ocho rosas rojas entre ramas de solidago amarillo, envueltas en papel rojo con filo dorado y rematadas con un gran moño dorado de raso. Vibrante y elegante, el punto justo entre un detalle sencillo y un gran ramo.", price: 139000, image: "assets/catalog/40.webp" }
 ];
 
-// ===================================
-// ARREGLOS DE LA SEMANA (sección destacada + flyer flotante)
-// Precio especial de lunes a domingo; el contador se reinicia cada lunes.
-// Para cambiar los arreglos: edita productIds y el promo.oldPrice de cada producto.
-// Para apagar la promoción: active: false
-// ===================================
-const weeklyPromo = {
-    active: false,
-    productIds: [35, 36, 37, 38],
-    title: "Arreglos de la Semana",
-    subtitle: "Cuatro diseños con precio especial de lunes a domingo. Pídelos antes de que el contador llegue a cero.",
-    autoCloseSeconds: 300 // el flyer se cierra solo a los 5 minutos
-};
-
-// Fin de la semana de promoción: próximo lunes 00:00 hora Colombia (UTC-5, sin horario de verano)
-function getWeekEnd(now) {
-    const OFFSET = 5 * 3600 * 1000;
-    const bogota = new Date((now || Date.now()) - OFFSET);
-    const daysToMonday = 7 - ((bogota.getUTCDay() + 6) % 7); // lunes=0 ... domingo=6
-    const startOfDay = Date.UTC(bogota.getUTCFullYear(), bogota.getUTCMonth(), bogota.getUTCDate());
-    return startOfDay + daysToMonday * 86400000 + OFFSET;
-}
+// La configuración de "Arreglos de la Semana" y getWeekEnd() están en js/weekly-promo.js
 
 // Devuelve la fecha (ms) en que termina la promoción de un producto, o null si no está vigente
 function getPromoEnd(product) {
     if (!product || !product.promo) return null;
     if (product.promo.weekly) {
-        const inWeekly = typeof weeklyPromo !== 'undefined' && weeklyPromo.active && weeklyPromo.productIds.includes(product.id);
+        const ids = typeof weeklyPromo === 'undefined' ? [] : (weeklyPromo.tiers || []).map(x => x.id).concat(weeklyPromo.productIds || []);
+        const inWeekly = typeof getWeekEnd === 'function' && weeklyPromo.active && ids.includes(product.id);
         return inWeekly ? getWeekEnd() : null;
     }
     if (!product.promo.until) return null;
