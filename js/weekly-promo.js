@@ -12,7 +12,7 @@
 // Para apagar la sección y el flyer: active: false
 // ===================================
 const weeklyPromo = {
-    active: true,
+    active: false,
     title: "Arreglos de la Semana",
     subtitle: "Ramos de rosas rojas en tres tamaños. Entre más grande, menos te cuesta cada rosa.",
     autoCloseSeconds: 300, // el flyer se cierra solo a los 5 minutos

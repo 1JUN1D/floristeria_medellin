@@ -20,7 +20,7 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
     <!-- CSS -->
     <link rel="stylesheet" href="css/styles.css">
@@ -30,15 +30,32 @@
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/logo.webp">
 </head>
-<body>
+<body class="tema-b">
     <!-- Navbar -->
     <div id="navbar-container"></div>
 
-    <!-- Hero Section -->
+    <!-- Hero Section · rebranding "Pétalo Moderno" -->
     <section class="catalog-hero">
         <div class="container">
-            <h1>Nuestro Catálogo</h1>
-            <p>Explora nuestra colección completa de arreglos florales únicos diseñados con amor</p>
+            <div class="hero-panel">
+                <div class="hero-copy">
+                    <span class="hero-chip">Entrega a domicilio en Medellín</span>
+                    <h1>Nuestro catálogo de flores</h1>
+                    <p>Ramos, anchetas y sorpresas hechas en familia, con amor y dedicación. Elige tu favorito y te lo llevamos a domicilio en el área metropolitana de Medellín.</p>
+                    <div class="hero-actions">
+                        <a href="#productos" class="btn-b">Ver arreglos</a>
+                        <a href="https://wa.me/573108970263?text=Hola,%20quisiera%20información%20sobre%20sus%20arreglos" class="btn-b-light" target="_blank" rel="noopener" onclick="trackWhatsAppClick('catalog-hero')">Pedir por WhatsApp</a>
+                    </div>
+                </div>
+                <div class="hero-collage">
+                    <img class="tall" src="assets/catalog/37.webp" alt="Ramo Dulce Encanto de rosas rosadas y lirio blanco">
+                    <img class="square" src="assets/catalog/28.webp" alt="Arreglo Jardín de Ferrero">
+                    <div class="hero-stat">
+                        <strong id="heroCount">+40</strong>
+                        <span>arreglos para cada ocasión</span>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -78,7 +95,7 @@
     </section>
 
     <!-- Products Grid -->
-    <section class="catalog-section">
+    <section class="catalog-section" id="productos">
         <div class="container">
             <div class="results-counter" id="resultsCounter"></div>
             <div class="products-grid" id="productsGrid">
@@ -87,6 +104,24 @@
             <div class="empty-state" id="emptyState">
                 <h3>No se encontraron productos</h3>
                 <p>Intenta con otro filtro</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Confianza -->
+    <section class="trust-b" aria-label="Cómo comprar">
+        <div class="trust-b-grid">
+            <div class="trust-b-card">
+                <h3>Domicilio en el área metropolitana</h3>
+                <p>Programamos la entrega con fecha y hora para que llegue justo a tiempo.</p>
+            </div>
+            <div class="trust-b-card">
+                <h3>Separa con el 50%</h3>
+                <p>Agendas tu pedido con un abono y pagas el resto antes de la entrega.</p>
+            </div>
+            <div class="trust-b-card dark">
+                <h3>Paga como quieras</h3>
+                <p>Transferencia a Bancolombia, Nequi o tarjeta de crédito con link de pago (con recargo del 7%).</p>
             </div>
         </div>
     </section>
@@ -121,5 +156,12 @@
     <script src="js/catalog-data.js"></script>
     <script src="js/catalog.js"></script>
     <script src="js/promo-flyer.js"></script>
+    <script>
+        // Número de arreglos del hero, tomado del catálogo
+        (function () {
+            var el = document.getElementById('heroCount');
+            if (el && typeof products !== 'undefined') el.textContent = products.length;
+        })();
+    </script>
 </body>
 </html>

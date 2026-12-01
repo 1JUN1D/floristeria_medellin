@@ -1,0 +1,226 @@
+
+/* =====================================================
+   REBRANDING "PÉTALO MODERNO" (opción B) · LANDINGS
+   Mismo sistema del catálogo: rosa suave + vino frambuesa,
+   bordes redondeados, botones píldora, Fraunces + DM Sans.
+   Este bloque va al final y manda sobre los estilos de arriba.
+   ===================================================== */
+:root {
+    --primary: #8E1F4B;
+    --primary-dark: #6A1436;
+    --secondary: #E89AB4;
+    --accent: #F6D7DC;
+    --accent-dark: #FBE9EC;
+    --ink: #2A1720;
+    --ink-2: #2A1720;
+    --mauve: #5B4450;
+    --cream: #FFFFFF;
+    --tint: #FBE9EC;
+    --text: #2A1720;
+    --gray: #5B4450;
+    --hairline: #F6D7DC;
+    --blush: #FBE9EC;
+    --blush-2: #FFF7F8;
+    --radius: 28px;
+    --radius-xl: 36px;
+    --radius-md: 20px;
+    --shadow-sm: none;
+    --shadow-md: 0 0 0 1px #F6D7DC;
+    --shadow-lg: 0 0 0 1px #F6D7DC, 0 22px 44px rgba(142, 31, 75, 0.12);
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+}
+
+body { font-weight: 400; line-height: 1.6; }
+h1, h2, h3, h4 { letter-spacing: -0.02em; }
+
+/* --- Barra superior y encabezado --- */
+.top-bar { background: var(--ink); text-transform: none; letter-spacing: 0.02em; font-size: 0.85rem; }
+.top-bar span { color: #F2B8C8; }
+
+.landing-header { background: rgba(255, 255, 255, 0.94); padding: 0.75rem 0; }
+.logo-area img {
+    width: 52px; height: 52px;
+    object-fit: contain;
+    padding: 10px;
+    background: var(--blush);
+    border-radius: 50%;
+    box-shadow: none;
+}
+.logo-text { font-size: 1.45rem; }
+.header-phone { font-size: 0.95rem; color: var(--ink); }
+.btn-whatsapp-header {
+    background: var(--primary);
+    text-transform: none; letter-spacing: 0;
+    font-size: 0.95rem; font-weight: 700;
+    padding: 0.8rem 1.4rem;
+    box-shadow: none;
+}
+.btn-whatsapp-header:hover { background: var(--primary-dark); box-shadow: none; }
+
+/* --- Hero: panel rosa redondeado --- */
+.landing-hero { background: #fff; padding: 1rem 1.5rem 0; overflow: visible; }
+.landing-hero::before, .landing-hero::after { display: none; }
+.landing-hero .hero-content {
+    max-width: 1152px;
+    background: var(--blush);
+    border-radius: var(--radius-xl);
+    padding: 4.5rem 3rem;
+}
+.hero-badge {
+    background: #fff; border: none;
+    color: var(--primary);
+    text-transform: none; letter-spacing: 0;
+    font-size: 0.95rem; font-weight: 700;
+    padding: 0.5rem 1.1rem;
+}
+.landing-hero h1 { font-size: clamp(2.3rem, 5vw, 3.8rem); line-height: 1.06; padding-bottom: 0; margin-bottom: 1.3rem; }
+.landing-hero h1::after { display: none; }
+.landing-hero .hero-subtitle { color: var(--gray); font-size: 1.12rem; line-height: 1.6; }
+.hero-trust { color: var(--ink); font-size: 0.95rem; font-weight: 500; gap: 0.6rem 1.6rem; }
+
+/* --- Botones píldora --- */
+.btn-primary, .btn-secondary, .btn-cta-big {
+    text-transform: none; letter-spacing: 0;
+    font-size: 1rem; font-weight: 700;
+    padding: 1rem 1.8rem;
+    box-shadow: none;
+}
+.btn-primary, .btn-cta-big { background: var(--primary); color: #fff; }
+.btn-primary:hover, .btn-cta-big:hover { background: var(--primary-dark); box-shadow: none; }
+.btn-secondary { background: #fff; color: var(--ink); border: none; }
+.btn-secondary:hover { background: #fff; color: var(--primary); }
+
+/* --- Franja de beneficios: tarjetas rosas --- */
+.benefits-strip { border: none; padding: 1.5rem 0 0; }
+.benefit-item { background: var(--blush); border-radius: var(--radius); padding: 1.4rem 1rem; }
+.benefit-text { text-transform: none; letter-spacing: 0; font-size: 0.95rem; font-weight: 500; color: var(--ink); }
+
+/* --- Bloque de consulta: panel vino --- */
+.cta-consulta { background: #fff; padding: 1.5rem 1.5rem 0; }
+.cta-consulta::before { display: none; }
+.cta-consulta .cta-consulta-inner {
+    max-width: 1152px;
+    background: var(--primary);
+    border-radius: var(--radius-xl);
+    padding: 3.5rem 2rem;
+}
+.cta-consulta .btn-cta-big { background: #fff; color: var(--primary); }
+.cta-consulta .btn-cta-big:hover { background: var(--blush); color: var(--primary-dark); }
+
+/* --- Títulos de sección --- */
+.section-title h2 { font-size: clamp(2rem, 4vw, 2.75rem); }
+.section-title p { color: var(--gray); line-height: 1.6; }
+.title-line { width: 48px; height: 4px; border-radius: 999px; background: var(--primary); }
+.title-line::after { display: none; }
+
+/* --- Catálogo --- */
+.catalog-landing { background: #fff; padding: 4.5rem 0; }
+.filter-btn-landing {
+    border: none; background: var(--blush); color: var(--ink);
+    font-size: 0.95rem; font-weight: 500; letter-spacing: 0;
+    padding: 0.7rem 1.2rem;
+}
+.filter-btn-landing:hover { background: var(--accent); color: var(--primary); }
+.filter-btn-landing.active { background: var(--ink); color: #fff; box-shadow: none; }
+.results-count { text-transform: none; letter-spacing: 0; font-size: 0.95rem; }
+
+.products-grid-landing { gap: 28px; }
+.product-card-landing {
+    position: relative;
+    background: var(--blush-2);
+    border-radius: var(--radius);
+    padding: 12px;
+    box-shadow: 0 0 0 1px var(--accent);
+}
+.product-card-landing:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+.product-img-wrap { aspect-ratio: 1 / 1; border-radius: var(--radius-md); box-shadow: none; cursor: zoom-in; }
+.product-card-landing:hover .product-img-wrap img { transform: scale(1.05); }
+.product-code-badge {
+    position: absolute; top: 24px; left: 24px; z-index: 2;
+    margin: 0; border: none;
+    background: #fff; color: var(--primary);
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.02em; text-transform: none;
+    padding: 0.35rem 0.75rem;
+}
+.product-body { padding: 1rem 0.6rem 0.5rem; align-items: stretch; text-align: left; }
+.product-body h3 { font-size: 1.45rem; margin-bottom: 0.4rem; padding-bottom: 0; line-height: 1.2; }
+.product-body h3::after { display: none; }
+.product-body .desc { font-size: 0.95rem; line-height: 1.55; margin-bottom: 1rem; }
+.product-footer-landing { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 0.8rem; border-top: none; padding-top: 0; }
+.price-block { text-align: left; }
+.price-block .label { text-transform: none; letter-spacing: 0; font-size: 0.8rem; color: var(--gray); }
+.price-block .price { font-family: var(--font-body); font-size: 1.45rem; font-weight: 700; color: var(--ink); }
+.btn-order-landing {
+    flex-shrink: 0;
+    background: var(--primary);
+    text-transform: none; letter-spacing: 0;
+    font-size: 0.95rem; font-weight: 700;
+    padding: 0.85rem 1.3rem;
+    box-shadow: none;
+}
+.btn-order-landing:hover { background: var(--primary-dark); box-shadow: none; }
+
+/* --- Por qué elegirnos --- */
+.why-us { padding: 2rem 0 5rem; }
+.why-card { background: var(--blush); border: none; border-radius: var(--radius); text-align: left; padding: 2rem; }
+.why-card:hover { box-shadow: none; transform: translateY(-4px); }
+.why-card .icon { margin: 0 0 1.2rem; width: 60px; height: 60px; font-size: 1.5rem; box-shadow: none; }
+.why-card p { font-size: 1rem; line-height: 1.6; }
+
+/* --- Testimonios --- */
+.testimonials { background: #fff; padding: 1rem 0 5rem; }
+.testimonial-card { background: var(--blush-2); border: 1px solid var(--accent); border-radius: var(--radius); box-shadow: none; }
+.testimonial-card::before { color: var(--primary); opacity: 0.2; }
+.testimonial-text { font-style: normal; font-size: 1.05rem; line-height: 1.6; }
+.testimonial-stars { color: var(--primary); }
+
+/* --- Cierre: panel oscuro redondeado --- */
+.cta-final { background: #fff; padding: 0 1.5rem 5rem; overflow: visible; }
+.cta-final::before, .cta-final::after { display: none; }
+.cta-final .container { max-width: 1152px; background: var(--ink); border-radius: var(--radius-xl); padding: 4.5rem 2rem; }
+.cta-final p { color: #EBD6DC; }
+.cta-final .btn-secondary { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.cta-final .btn-secondary:hover { background: #fff; color: var(--ink); }
+
+/* --- Pie de página --- */
+.landing-footer { background: var(--blush); color: var(--gray); }
+.landing-footer::before { display: none; }
+.footer-col h4 { color: var(--ink); }
+.footer-col h4::after { background: var(--primary); border-radius: 999px; }
+.footer-col p, .footer-col a { color: var(--gray); font-size: 0.95rem; line-height: 1.8; }
+.footer-col a:hover { color: var(--primary); }
+.footer-bottom { border-top-color: var(--accent); color: var(--gray); }
+
+/* --- Lightbox --- */
+.lightbox-landing { background: rgba(42, 23, 32, 0.88); }
+.lightbox-landing-content img { border-radius: var(--radius); box-shadow: none; }
+.lightbox-landing-close { background: #fff; color: var(--ink); border: none; }
+.lightbox-landing-close:hover { background: var(--primary); color: #fff; }
+.lightbox-landing-info { border-radius: var(--radius-md); }
+.lightbox-landing-info p { font-family: var(--font-body); font-weight: 700; color: var(--primary); }
+
+/* --- Celular --- */
+@media (max-width: 768px) {
+    .landing-hero { padding: 0.75rem 0.75rem 0; }
+    .landing-hero .hero-content { padding: 3rem 1.4rem; border-radius: var(--radius); }
+    .cta-consulta { padding: 1rem 0.75rem 0; }
+    .cta-consulta .cta-consulta-inner { padding: 2.6rem 1.4rem; border-radius: var(--radius); }
+    .cta-final { padding: 0 0.75rem 4rem; }
+    .cta-final .container { padding: 3rem 1.4rem; border-radius: var(--radius); }
+    .catalog-filters-landing { justify-content: flex-start; }
+    .logo-text { font-size: 1.15rem; white-space: nowrap; }
+    .logo-area img { width: 44px; height: 44px; padding: 8px; }
+    .btn-whatsapp-header { padding: 0.7rem 1rem; }
+}
+
+@media (max-width: 480px) {
+    .header-inner { gap: 0.6rem; }
+    .logo-area { gap: 0.5rem; }
+    .logo-text { font-size: 1rem; }
+    .logo-area img { width: 40px; height: 40px; padding: 7px; }
+    .btn-whatsapp-header { padding: 0.6rem 0.85rem; font-size: 0.85rem; gap: 0.35rem; }
+    .benefits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+    .benefit-item { padding: 1.1rem 0.6rem; }
+    .benefit-text { font-size: 0.85rem; }
+}
